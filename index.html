@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213D">
+  <title>John Kauseni, software for small businesses</title>
+  <meta name="description" content="John Kauseni builds simple, practical software for small businesses, including StoreLedger, an offline app that shows shopkeepers their real profit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --desk: #E6ECF3;
+      --paper: #FBFCFD;
+      --rule: #C9D8E8;
+      --ink: #14213D;
+      --muted: #55607A;
+      --margin: #C8372D;
+      --profit: #17724A;
+      --focus: #2B5DD6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    /* The page is one sheet of exercise-book paper with a red margin. */
+    .sheet {
+      position: relative;
+      max-width: 680px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 20px 40px 48px;
+      background: var(--paper);
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 24px;
+      width: 5px;
+      border-left: 1px solid var(--margin);
+      border-right: 1px solid var(--margin);
+      opacity: 0.65;
+    }
+
+    @media (min-width: 720px) {
+      .sheet {
+        min-height: 0;
+        margin: 40px auto;
+        padding: 48px 48px 56px 80px;
+        border: 1px solid var(--rule);
+      }
+      .sheet::before { left: 48px; }
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .name {
+      margin-bottom: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .tagline {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    h1 {
+      margin: 48px 0 16px;
+      font-size: clamp(2.2rem, 9vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .lede {
+      max-width: 34em;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+    }
+
+    section { margin-top: 64px; }
+
+    /* Buttons and links */
+    .btn {
+      display: inline-block;
+      min-height: 48px;
+      padding: 12px 22px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+      line-height: 24px;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .btn:hover { background: #24396B; }
+
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .text-link {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--margin);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    /* The ledger example */
+    .ledger { margin: 40px 0 0; }
+
+    .ledger table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger caption {
+      padding-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .ledger th,
+    .ledger td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .ledger thead th {
+      border-bottom: 1.5px solid var(--ink);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .ledger tbody th { font-weight: 600; }
+
+    .ledger .num {
+      padding-left: 8px;
+      text-align: right;
+    }
+
+    .ledger tfoot th,
+    .ledger tfoot td {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: none;
+      font-weight: 600;
+    }
+
+    .ledger tfoot .total {
+      color: var(--profit);
+      font-weight: 800;
+      text-decoration: underline double var(--profit);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* StoreLedger section */
+    .status {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 10px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.6;
+      vertical-align: middle;
+    }
+
+    ul {
+      margin: 16px 0 24px;
+      padding-left: 1.2em;
+    }
+    li { margin-bottom: 8px; }
+    li::marker { color: var(--margin); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <p class="name">John Kauseni</p>
+      <p class="tagline">Software for small businesses</p>
+    </header>
+
+    <main>
+      <section id="top" style="margin-top: 0;">
+        <h1>Know your shop's real profit.</h1>
+        <p class="lede">I build simple software for small businesses. My app, StoreLedger, works without internet and shows shopkeepers how much profit they are really making.</p>
+        <a class="btn wa-link" href="#">Message me on WhatsApp</a>
+
+        <figure class="ledger">
+          <table>
+            <caption>Example: one day at a tuckshop</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col" class="num">Sold</th>
+                <th scope="col" class="num">Profit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Bread</th><td class="num">K14</td><td class="num">K18</td><td class="num">K4</td></tr>
+              <tr><th scope="row">Sugar, 2 kg</th><td class="num">K38</td><td class="num">K46</td><td class="num">K8</td></tr>
+              <tr><th scope="row">Cooking oil</th><td class="num">K45</td><td class="num">K55</td><td class="num">K10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Today</th><td class="num">K97</td><td class="num">K119</td><td class="num total">K22</td></tr>
+            </tfoot>
+          </table>
+          <p class="note">Made-up numbers to show the idea.</p>
+        </figure>
+      </section>
+
+      <section id="storeledger">
+        <h2>StoreLedger <span class="status">In development</span></h2>
+        <p>An Android app for small shops and tuckshops. Many shopkeepers keep their numbers in their head or in an exercise book, so they never see their profit. StoreLedger does that work for you.</p>
+        <ul>
+          <li>Keep track of every product and how much stock is left.</li>
+          <li>Record each sale.</li>
+          <li>See your profit, worked out from what you paid for your stock.</li>
+          <li>Works without internet, so you don't need data bundles.</li>
+          <li>Back up your records so they are safe if your phone is lost.</li>
+        </ul>
+        <p>I'm looking for a few shop owners to try it early and tell me what to improve. <a class="text-link wa-link" href="#">Message me on WhatsApp</a> if that's you.</p>
+      </section>
+
+      <section id="help">
+        <h2>Other ways I can help</h2>
+        <p>Do you have a small business problem that a simple app or tool might solve? Tell me what you need. I'll tell you honestly whether I can help.</p>
+      </section>
+
+      <section id="about">
+        <h2>About me</h2>
+        <p>I'm John Kauseni. I build simple, practical software for small businesses, and I'm learning to program as I go. In 2027 I start a metallurgical engineering degree, so I'm learning to combine engineering with software.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Send me a message</h2>
+        <p>Tell me about your shop or your idea. If I can help, I'll say so. If I can't, I'll say that too.</p>
+        <a class="btn wa-link" href="#">Message me on WhatsApp</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 John Kauseni</p>
+    </footer>
+  </div>
+
+  <script>
+    // EDIT THIS ONE LINE: put your WhatsApp number here.
+    // Use the country code, no + sign, no spaces, and drop the leading 0.
+    // Example: 0971234567 becomes "260971234567"
+    var WHATSAPP_NUMBER = "260961960743";
+
+    var MESSAGE = "Hello John, I found your website and I'd like to know more.";
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(MESSAGE);
+
+    document.querySelectorAll(".wa-link").forEach(function (link) {
+      link.href = url;
+    });
+  </script>
+</body>
+</html>
